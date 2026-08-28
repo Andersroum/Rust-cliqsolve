@@ -129,56 +129,6 @@ pub struct Fraction {
 /// and simplifies with the simplify_fraction function.
 ///
 /// Example: `0.4` → coefficients `[0, 2, 2]` → `2/5`.
-//impl TryFrom<f64> for Fraction {
-//    type Error = &'static str;
-//    fn try_from(num: f64) -> Result<Self, Self::Error> {
-//        //handle cases where x is either infinite or NaN
-//        if !num.is_finite() {
-//            return Err("invalid input: x is infinite/NaN");
-//        }
-//        let mut num: f64 = num;
-//        let mut a = num.floor();
-//        let mut continued: Vec<i128> = vec![a as i128];
-//        let mut iterations = 0;
-//
-//        loop {
-//            let remainder = num - num.floor();
-//
-//            //to not loop forewer
-//            if remainder < 1e-10 || iterations > 15 {
-//                break;
-//            }
-//
-//            num = (1.0) / remainder;
-//            a = num.floor();
-//            continued.push(a as i128);
-//
-//            iterations += 1;
-//        }
-//
-//        let mut numerator: i128 = *continued.last().unwrap();
-//        let mut denominator: i128 = 1;
-//
-//        for i in continued.iter().rev().skip(1) {
-//            let new_den = numerator;
-//            let new_numerator = numerator * i + denominator;
-//
-//            numerator = new_numerator;
-//            denominator = new_den;
-//        }
-//
-//        Ok(Fraction::new(numerator, denominator))
-//    }
-//}
-
-/// Converts a decimal to an exact `Fraction` using the continued-fraction algorithm.
-///
-/// Repeatedly takes the floor `a` of the number, then replaces the number with
-/// `1 / (num - floor(num))`, collecting the `a`s (coefficients). Once the remainder
-/// is zero, it rebuilds the fraction by working backwards through the coefficients
-/// and simplifies with the simplify_fraction function.
-///
-/// Example: `0.4` → coefficients `[0, 2, 2]` → `2/5`.
 impl TryFrom<f64> for Fraction {
     type Error = &'static str;
     fn try_from(num: f64) -> Result<Self, Self::Error> {
