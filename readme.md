@@ -1,4 +1,4 @@
-# qsolve
+# Rust-cliqsolve
 A quadratic equation solver written in Rust.
 Solves equations in the form `ax² + bx + c = 0` and outputs exact results using fractions, square roots, and complex numbers.
 ## Usage
